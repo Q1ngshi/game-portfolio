@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>四十八小时 · 校园生活区</title>
+<link rel="icon" href="data:,">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; background:#e9e4d8; color:#2b302b; font-family:"Microsoft YaHei","SimHei",sans-serif; }
+button { font-family:inherit; }
+#c { position:fixed; inset:0; width:100vw; height:100vh; display:block; background:#f7f4ee; image-rendering:auto; }
+#hud { position:fixed; left:16px; top:16px; z-index:20; width:286px; padding:10px 12px 9px; background:rgba(246,242,232,.94); border:1px solid #2c3832; box-shadow:4px 4px 0 rgba(30,38,32,.18); color:#2b302b; font-size:11px; line-height:1.5; }
+#hud .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#day { font-weight:700; letter-spacing:1px; }
+#clock { font-family:Consolas,"Courier New",monospace; font-size:13px; color:#34453d; }
+.clockline { display:flex; align-items:center; gap:7px; font-size:10px; color:#4a5a52; margin:3px 0 4px; }
+.clock-face { width:24px; height:24px; border:2px solid #2f3a34; border-radius:50%; position:relative; background:#f4f0e6; flex:none; }
+.clock-face::before { content:''; position:absolute; left:50%; top:50%; width:3px; height:3px; border-radius:50%; background:#2f3a34; transform:translate(-50%,-50%); }
+.clock-face i { position:absolute; left:50%; bottom:50%; width:2px; height:8px; background:#8a5a2a; transform-origin:50% 100%; transform:translateX(-50%) rotate(0deg); }
+#repfame { margin-left:auto; color:#7a4a3a; white-space:nowrap; }
+#objective { margin:5px 0 4px; font-size:11px; color:#3d3a30; min-height:16px; }
+#questInfo { font-size:10px; color:#6a4a32; margin-bottom:4px; }
+.bar { height:4px; background:#c8c2b2; margin:2px 0; overflow:hidden; }
+.bar i { display:block; height:100%; width:100%; background:#4a9a6a; }
+#alertbar i { background:#d8983a; }
+#stambar { background:#4a9ac0; }
+#inv { margin-top:5px; font-size:10px; color:#4a4a3e; line-height:1.5; }
+#fpinfo { display:none; color:#2f4a3a; margin-top:4px; font-size:10px; }
+#minimap { position:fixed; left:16px; bottom:16px; z-index:15; width:180px; height:70px; background:rgba(245,241,232,.88); border:1px solid #3a463e; image-rendering:pixelated; }
+#prompt { position:fixed; left:50%; bottom:146px; transform:translateX(-50%); z-index:32; display:none; padding:7px 14px; background:rgba(18,20,18,.88); color:#f0e7d2; border:1px solid #7a6a4a; font-size:13px; letter-spacing:1px; white-space:nowrap; }
+#log { position:fixed; left:16px; bottom:94px; z-index:18; width:min(480px,52vw); max-height:120px; overflow-y:auto; padding:8px 10px; background:linear-gradient(90deg,rgba(246,242,232,.95),rgba(246,242,232,.78)); border-left:3px solid #3a4a40; color:#34382f; font-size:12px; line-height:1.6; }
+#crosshair { position:fixed; left:50%; top:50%; z-index:25; width:8px; height:8px; margin:-4px 0 0 -4px; border:1px solid rgba(255,255,255,.8); border-radius:50%; display:none; pointer-events:none; }
+#hitmark { position:fixed; left:50%; top:50%; z-index:26; width:28px; height:28px; margin:-14px 0 0 -14px; display:none; pointer-events:none; }
+#hitmark.on { display:block; }
+#hitmark span { position:absolute; width:10px; height:2px; background:#e85a3a; }
+#hitmark span:nth-child(1){left:0;top:4px;transform:rotate(45deg);} #hitmark span:nth-child(2){right:0;top:4px;transform:rotate(-45deg);} #hitmark span:nth-child(3){left:0;bottom:4px;transform:rotate(-45deg);} #hitmark span:nth-child(4){right:0;bottom:4px;transform:rotate(45deg);}
+#flash { position:fixed; inset:0; z-index:40; pointer-events:none; opacity:0; background:#c83a2a; transition:opacity .08s; }
+#flash.on { opacity:.22; }
+#toast { position:fixed; left:50%; top:88px; transform:translateX(-50%); z-index:70; display:none; padding:7px 16px; background:rgba(24,28,25,.92); color:#f0e4c8; border:1px solid #8a7a5a; font-size:13px; letter-spacing:1px; }
+#toast.on { display:block; }
+#loading { position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; background:#0e1210; color:#e8e0cc; font-size:14px; letter-spacing:3px; }
+#overlay { position:fixed; inset:0; z-index:150; display:none; flex-direction:column; align-items:center; justify-content:center; background:rgba(11,14,12,.94); color:#e8e1d2; text-align:center; padding:24px; }
+#overlay h1 { font-size:42px; letter-spacing:10px; font-weight:500; margin-bottom:16px; color:#f2ead8; }
+#overlay p { max-width:620px; font-size:15px; line-height:1.9; color:#cfc6b2; margin-bottom:10px; }
+#overlay .hint { font-size:12px; color:#8f8878; letter-spacing:1px; }
+#overlay button { margin-top:16px; padding:9px 28px; background:#2e2a20; color:#f0d9a4; border:1px solid #7a6542; font-size:14px; letter-spacing:3px; cursor:pointer; }
+#overlay button:disabled { opacity:.35; cursor:default; }
+#overlay button:hover:not(:disabled) { background:#3a3326; }
+#bagBtn, #phoneBtn { position:fixed; right:18px; z-index:45; height:36px; padding:0 16px; background:rgba(246,242,232,.95); color:#2e362f; border:1px solid #405046; font-size:12px; letter-spacing:2px; cursor:pointer; box-shadow:2px 2px 0 rgba(30,38,32,.16); }
+#bagBtn { bottom:18px; right:104px; }
+#phoneBtn { bottom:18px; right:18px; }
+#phoneBadge { display:none; width:7px; height:7px; background:#d84a32; border-radius:50%; position:absolute; right:8px; top:6px; }
+#camTip { position:fixed; left:50%; bottom:96px; transform:translateX(-50%); z-index:24; display:none; font-size:11px; color:#f0e4c8; background:rgba(20,24,21,.75); padding:4px 10px; }
+#fptip { position:fixed; left:50%; bottom:70px; transform:translateX(-50%); z-index:24; display:none; font-size:11px; color:#f0e4c8; background:rgba(20,24,21,.75); padding:4px 10px; }
+#floorInfo { position:fixed; left:50%; top:20px; transform:translateX(-50%); z-index:23; display:none; font-size:12px; letter-spacing:2px; color:#f0e4c8; background:rgba(20,24,21,.78); padding:4px 12px; }
+#fpinfo { display:none; }
+#roomFx, #cabFade { position:fixed; inset:0; z-index:28; pointer-events:none; background:rgba(0,0,0,0); opacity:0; transition:opacity .25s; }
+#cabFade.on { opacity:1; background:#0a0c0b; }
+#prologueBar { display:none; }
+.phone { position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; background:rgba(7,9,8,.72); }
+.phone-shell { width:360px; max-width:94vw; height:min(650px,90vh); display:flex; flex-direction:column; background:#17130f; border:2px solid #4a3e30; border-radius:26px; box-shadow:0 0 0 5px #0e0c09,0 24px 60px rgba(0,0,0,.6); overflow:hidden; color:#d8c8b0; font-family:"Microsoft YaHei","SimHei",sans-serif; }
+.phone-top { display:flex; align-items:center; justify-content:space-between; padding:12px 18px 4px; font-size:11px; color:#9a8a72; }
+.phone-top b { font-weight:500; letter-spacing:3px; }
+.phone-top button { background:none; border:none; color:#c8b290; font-size:11px; cursor:pointer; }
+#phoneScreen { flex:1; overflow-y:auto; padding:8px 16px 14px; font-size:12px; }
+.phone-bottom { display:flex; justify-content:center; padding:8px 0 12px; border-top:1px solid #2e251c; }
+.phone-bottom button { background:#2a2018; color:#c8b290; border:1px solid #4a3a2a; padding:4px 20px; font-size:11px; cursor:pointer; }
+.phone-header { display:flex; align-items:center; gap:8px; padding:6px 0 9px; border-bottom:1px solid #2f261e; margin-bottom:9px; }
+.phone-header button { background:none; border:none; color:#c8a070; font-size:16px; cursor:pointer; }
+.phone-header b { font-size:13px; letter-spacing:2px; color:#e8d8b8; }
+.phone-clock { font-family:Consolas,monospace; font-size:38px; color:#e8dfcb; text-align:center; margin-top:18px; font-weight:300; }
+.phone-date { text-align:center; font-size:10px; color:#9a8a72; letter-spacing:1px; margin:4px 0 18px; }
+.app-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px 10px; padding:8px 4px; }
+.app { display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; font-size:10px; color:#c8b898; }
+.app-icon { width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; color:#f2ead8; }
+.phone-note { font-size:10px; color:#7a6c5c; line-height:1.7; margin-top:14px; text-align:center; }
+.money { margin:4px 0 10px; padding:8px 10px; background:#211b15; border:1px solid #3a2e22; color:#e8c890; font-size:12px; }
+.shop-row { display:flex; align-items:center; gap:10px; padding:9px 2px; border-bottom:1px solid #2e251c; font-size:12px; }
+.shop-row > div { flex:1; min-width:0; }
+.shop-row b { display:block; color:#e8d8b8; font-weight:500; }
+.shop-row small { display:block; color:#8a7c68; font-size:10px; line-height:1.5; margin-top:2px; }
+.shop-row .buy { background:#2e2218; color:#f0d090; border:1px solid #5a4030; padding:5px 11px; font-size:11px; cursor:pointer; white-space:nowrap; }
+.shop-row .buy:disabled { opacity:.3; cursor:default; }
+.post { padding:9px 0; border-bottom:1px solid #2e251c; line-height:1.7; color:#cfc0a8; }
+.post b { display:block; color:#eadcc0; font-weight:500; }
+.post small { display:block; color:#7a6c5c; font-size:10px; margin-bottom:3px; }
+.map-row { display:flex; gap:8px; align-items:center; padding:7px 0; border-bottom:1px solid #281f18; color:#cfc0a8; font-size:11px; }
+.dot { width:7px; height:7px; border-radius:50%; flex:none; }
+.lock-top { display:flex; justify-content:space-between; font-size:10px; color:#9a8a72; padding-top:8px; }
+.lock-date { text-align:center; font-size:11px; color:#b8a888; margin-top:28px; }
+.lock-time { text-align:center; font-family:Consolas,monospace; font-size:52px; color:#e8dfcb; font-weight:300; margin:4px 0 26px; }
+.alert-card { display:flex; gap:8px; padding:8px 10px; margin-bottom:8px; background:rgba(15,12,10,.86); border:1px solid #3a2e24; font-size:10px; line-height:1.5; color:#c8b8a0; }
+.alert-card .ai { width:16px; height:16px; flex:none; display:flex; align-items:center; justify-content:center; background:#8a5a2a; color:#f0e4c8; border-radius:50%; font-size:10px; margin-top:1px; }
+.alert-card b { color:#e8d8b8; font-weight:500; }
+.alert-card small { display:block; color:#7a6c5c; font-size:9px; margin-top:2px; }
+button.unlock { display:block; margin:20px auto 8px; padding:9px 34px; background:#2e2218; color:#f0d090; border:1px solid #5a4030; cursor:pointer; font-size:12px; letter-spacing:2px; }
+.cs-bar { display:flex; justify-content:space-between; font-size:9px; color:#7a6c5c; padding:4px 0; border-bottom:1px solid #2e251c; margin-bottom:6px; }
+.bag { position:fixed; inset:0; z-index:65; display:none; align-items:center; justify-content:center; background:rgba(7,9,8,.78); }
+.bag.on { display:flex; }
+.bag-wrap { width:min(520px,92vw); max-height:90vh; overflow-y:auto; background:#17130f; border:1px solid #4a3e30; padding:16px 18px; color:#d8c8b0; }
+.bag-head { display:flex; align-items:center; gap:8px; padding-bottom:9px; border-bottom:1px solid #2e251c; margin-bottom:10px; font-size:13px; letter-spacing:2px; }
+.bag-head button { margin-left:auto; background:none; border:none; color:#a89a84; font-size:22px; cursor:pointer; }
+.bag-equip { margin:8px 0; padding:8px 10px; background:#1a1512; border:1px solid #33271f; font-size:11px; color:#d8c8a8; }
+.bag-equip button, .bag-key button { float:right; background:#2a2018; color:#e8d8b8; border:1px solid #4a3a2a; padding:2px 8px; cursor:pointer; font-family:inherit; font-size:10px; }
+.bag-key { margin:0 0 10px; padding:8px 10px; background:#171311; border:1px solid #33271f; font-size:11px; color:#d8c8a8; line-height:1.7; }
+.bag-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.bag-cell { min-height:64px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px; background:#1c1713; border:1px solid #3a2e24; color:#e8e0d0; cursor:pointer; font-family:inherit; font-size:11px; }
+.bag-cell b { font-weight:500; color:#f0e4c8; }
+.bag-cell span { font-size:9px; color:#b8a888; }
+.bag-cell.empty { color:#5a4a3a; cursor:default; }
+.bag-cell.sel { border-color:#f0d090; background:#2a2018; }
+.bag-detail { margin-top:10px; min-height:72px; padding:9px; background:#1a1512; border:1px solid #33271f; font-size:11px; line-height:1.7; color:#c8b898; }
+.bag-detail button { margin-right:6px; margin-top:6px; background:#2e2218; color:#f0d090; border:1px solid #5a4030; padding:5px 10px; cursor:pointer; font-family:inherit; font-size:11px; }
+.bag-note { font-size:10px; color:#6a5a4a; text-align:center; margin-top:8px; }
+.unlock { position:fixed; inset:0; z-index:62; display:none; align-items:center; justify-content:center; background:rgba(7,9,8,.84); }
+.unlock.on { display:flex; }
+.unlock-phone { position:relative; overflow-y:auto; overflow-x:hidden; max-height:94vh; width:min(380px,94vw); padding:16px; background:#17130f; border:1px solid #4a3e30; color:#d8c8b0; }
+.unlock-wall { position:absolute; inset:0; background:url(assets/portrait_wangyutong.svg) center/cover; opacity:.28; filter:saturate(.75); pointer-events:none; }
+.unlock-phone > *:not(.unlock-wall) { position:relative; z-index:1; }
+.unlock-top { display:flex; justify-content:space-between; align-items:center; font-size:10px; color:#9a8a72; margin-bottom:10px; }
+.unlock-top button { background:none; border:1px solid #3a2e24; color:#b8a888; font-size:10px; padding:2px 8px; cursor:pointer; }
+.unlock-title { font-size:14px; letter-spacing:3px; color:#e8d8b8; margin-bottom:6px; }
+.unlock-clue { font-size:11px; color:#c8b898; line-height:1.6; margin-bottom:8px; }
+.unlock-dots { display:flex; justify-content:center; gap:14px; padding:12px 0 6px; }
+.unlock-dot { width:12px; height:12px; border:1px solid #8a7a60; border-radius:50%; background:#241c15; }
+.unlock-dot.on { background:#e8c080; border-color:#e8c080; }
+.unlock-msg { min-height:18px; text-align:center; font-size:11px; color:#d88a6a; }
+.unlock-notif { margin:7px 0 5px; padding:7px; background:rgba(15,12,10,.86); border:1px solid #3a2e24; font-size:10.5px; line-height:1.45; color:#d8c8b0; white-space:pre-line; }
+.unlock-notif-head { font-size:10px; color:#c09060; letter-spacing:2px; margin-bottom:4px; }
+.unlock-notif .notif-thumb { display:block; margin-top:7px; padding:0; border:1px solid #5a4030; background:#0b0d0c; cursor:pointer; width:100%; }
+.unlock-notif .notif-thumb img { display:block; width:100%; height:64px; object-fit:cover; object-position:center 30%; opacity:.62; filter:blur(1.5px); }
+.unlock-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:10px; }
+.unlock-pad button { padding:10px 0; background:#221a14; color:#e8d8b8; border:1px solid #4a3a2a; font-size:15px; cursor:pointer; }
+.unlock-pad button:active { background:#3a2a1c; }
+#notify { position:fixed; right:18px; top:84px; width:286px; z-index:36; background:#14110e; border:1px solid #5a4632; box-shadow:0 0 0 3px #090705; color:#d8c8b0; display:none; }
+#notify.on { display:block; }
+.notify-head { display:flex; align-items:center; padding:8px 10px; border-bottom:1px solid #33271c; font-size:11px; color:#c09060; letter-spacing:2px; }
+.notify-head button { margin-left:auto; background:none; border:none; color:#8a7a66; font-size:18px; cursor:pointer; }
+.notify-body { padding:9px 11px; font-size:12px; line-height:1.65; white-space:pre-line; }
+.notify-img { display:block; width:100%; padding:0; border:none; background:#0c0e0d; cursor:pointer; position:relative; }
+.notify-img img { display:block; width:100%; height:96px; object-fit:cover; object-position:center 38%; opacity:.64; filter:blur(1.3px); }
+.notify-img span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:12px; color:#f0d090; background:rgba(6,8,7,.35); letter-spacing:2px; }
+#imgLock, #imgView, #wechat { position:fixed; inset:0; z-index:52; display:none; align-items:center; justify-content:center; background:rgba(6,8,7,.86); }
+#imgLock.on, #imgView.on, #wechat.on { display:flex; }
+.img-modal { width:280px; padding:22px; background:#17130f; border:1px solid #5a4632; text-align:center; color:#d8c8b0; }
+.img-modal h3 { margin:0 0 8px; color:#f0d090; font-size:18px; letter-spacing:3px; }
+.img-modal p { margin:0 0 16px; font-size:14px; color:#c8b898; }
+.img-modal button, .img-view-box button, .wechat-card button { padding:7px 16px; margin:2px 4px; background:#2e2218; color:#f0d090; border:1px solid #5a4030; cursor:pointer; font-family:inherit; font-size:12px; }
+.img-view-box { width:min(520px,92vw); padding:16px; background:#14110e; border:1px solid #5a4632; text-align:center; color:#d8c8b0; }
+.img-view-box img { display:block; width:100%; max-height:56vh; object-fit:contain; margin-bottom:10px; }
+.wechat-card { width:min(340px,92vw); padding:18px; background:#17130f; border:1px solid #5a4632; color:#d8c8b0; text-align:center; }
+.wechat-card img { width:100%; height:210px; object-fit:cover; object-position:center 25%; opacity:.85; border:1px solid #3a2e24; }
+.wechat-card h3 { margin:10px 0 4px; font-size:18px; letter-spacing:3px; color:#f0e0c0; }
+.wechat-card p { font-size:12px; line-height:1.8; color:#c8b898; }
+#extort { position:fixed; inset:0; z-index:54; display:none; align-items:center; justify-content:center; background:rgba(6,8,7,.88); }
+#extort.on { display:flex; }
+.extort-box { width:min(430px,92vw); padding:20px; background:#17110d; border:1px solid #6a4a32; box-shadow:0 0 0 4px #080605; color:#d8c8b0; }
+.extort-title { font-size:16px; letter-spacing:4px; color:#e8b070; margin-bottom:10px; }
+.extort-text { font-size:13px; line-height:1.75; white-space:pre-line; }
+.extort-choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.extort-choices button { padding:7px 12px; background:#2e2218; color:#f0d090; border:1px solid #5a4030; cursor:pointer; font-family:inherit; font-size:12px; }
+#dialogue { position:fixed; left:50%; bottom:84px; transform:translateX(-50%); z-index:55; display:none; width:min(660px,92vw); background:rgba(18,20,18,.95); border:1px solid #6a5a42; padding:14px 18px; color:#e8e0d0; }
+.dlg-name { color:#e8b070; font-size:12px; letter-spacing:3px; margin-bottom:6px; }
+.dlg-text { font-size:13px; line-height:1.8; min-height:40px; margin-bottom:10px; }
+.dlg-choices { display:flex; flex-wrap:wrap; gap:8px; }
+.dlg-choices button { background:#2a2218; color:#f0d9a4; border:1px solid #5a4630; padding:6px 12px; font-size:12px; cursor:pointer; }
+#computer { position:fixed; inset:0; z-index:58; display:none; align-items:center; justify-content:center; background:rgba(5,3,3,.88); }
+.computer-box { width:min(620px,92vw); max-height:88vh; overflow-y:auto; background:#0c1410; border:1px solid #3a4a3a; padding:18px; color:#b8e0b0; font-family:Consolas,"Courier New",monospace; font-size:12px; line-height:1.7; }
+.computer-box .phone-header { border-color:#2a3a2a; }
+#station { position:fixed; inset:0; z-index:59; display:none; align-items:center; justify-content:center; background:rgba(5,7,6,.9); }
+#station.on { display:flex; }
+.station-box { width:min(680px,94vw); max-height:90vh; overflow-y:auto; background:#17130f; border:1px solid #5a4632; padding:18px; color:#d8c8b0; }
+.station-head { display:flex; align-items:center; font-size:16px; letter-spacing:4px; color:#f0d9a4; border-bottom:1px solid #3a2e24; padding-bottom:8px; margin-bottom:10px; }
+.station-head button { margin-left:auto; background:none; border:none; color:#c8a888; font-size:20px; cursor:pointer; }
+.station-body { font-size:12px; line-height:1.8; }
+#classUI { position:fixed; inset:0; z-index:57; display:none; align-items:flex-end; justify-content:center; background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55)); }
+#classUI.on { display:flex; }
+.class-box { width:min(720px,94vw); margin-bottom:24px; padding:14px 18px; background:rgba(14,17,15,.92); border:1px solid #6a5a42; color:#e8e0d0; }
+.class-title { font-size:11px; color:#c8a070; letter-spacing:4px; margin-bottom:6px; }
+.class-text { font-size:13px; line-height:1.8; white-space:pre-line; min-height:44px; }
+.class-choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.class-choices button { background:#2a2218; color:#f0d9a4; border:1px solid #5a4630; padding:6px 12px; font-size:12px; cursor:pointer; }
+#cutscene { position:fixed; inset:0; z-index:100; display:none; flex-direction:column; align-items:center; justify-content:center; background:#0a0c0b; color:#d8d0c0; text-align:center; padding:24px; }
+#cutscene.red { background:#120b0a; }
+.cut-date { font-size:12px; letter-spacing:3px; color:#a88a6a; margin-bottom:12px; }
+.cut-text { font-size:18px; line-height:1.9; white-space:pre-line; max-width:640px; }
+.cut-sub { margin-top:14px; font-size:12px; color:#8a8070; }
+#prologueBar { display:none; }
+#phoneHome { background:#2a2018; color:#c8b290; border:1px solid #4a3a2a; }
+  .dream { position:fixed; inset:0; z-index:210; display:none; align-items:center; justify-content:center; background:rgba(7,9,8,.96); }
+  .dream.on { display:flex; }
+  .dream-card { width:min(520px,92vw); padding:26px; background:#141210; border:1px solid #5a4632; color:#e0d6c2; text-align:center; box-shadow:0 0 0 5px #090705; }
+  .dream-title { font-size:12px; letter-spacing:8px; color:#c09a70; margin-bottom:16px; }
+  .dream-text { font-size:14px; line-height:1.9; white-space:pre-line; min-height:54px; }
+  .dream-choices { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:20px; }
+  .dream-choices button { padding:8px 22px; background:#2a2218; color:#f0d9a4; border:1px solid #6a5234; cursor:pointer; font-size:13px; letter-spacing:2px; }
+  #port { position:fixed; inset:0; z-index:56; display:none; align-items:center; justify-content:center; background:rgba(5,7,6,.9); }
+  #port.on { display:flex; }
+  .port-box { width:min(500px,92vw); padding:22px; background:#15110e; border:1px solid #5a4632; color:#d8c8b0; box-shadow:0 0 0 4px #080605; }
+  .port-title { font-size:16px; letter-spacing:4px; color:#e8b070; margin-bottom:12px; }
+  .port-text { font-size:13px; line-height:1.8; white-space:pre-line; }
+  .port-choices { display:flex; flex-direction:column; gap:8px; margin-top:16px; }
+  .port-choices button { padding:9px 14px; text-align:left; background:#2e2218; color:#f0d090; border:1px solid #5a4030; cursor:pointer; font-size:12px; }
+</style>
+<link rel="stylesheet" href="./ui_art.css?v=4">
+</head>
+<body>
+<canvas id="c"></canvas>
+<canvas id="compass" width="1280" height="100"></canvas>
+<div id="fpMeta">
+  <div class="fp-row"><b id="fpDay">DAY 1</b><span id="fpClock">08:00</span><span id="fpFloor"></span></div>
+  <div id="fpObjective"></div>
+</div>
+<canvas id="vitals" width="960" height="140"></canvas>
+
+<div id="hud">
+  <div class="row"><span id="day">DAY 1</span><span id="clock">08:00</span></div>
+  <div class="clockline"><div class="clock-face"><i id="clockHand"></i></div><span id="period">早上</span><span id="repfame">口碑 0 · 名气 0</span></div>
+  <div id="objective">下午 14:00 有最后一堂公开课。</div>
+  <div id="questInfo" style="display:none"></div>
+  <div class="row"><span>HP <b id="hp">100</b></span><span>警戒 <b id="alert">0</b></span></div>
+  <div class="bar"><i id="hpbar"></i></div>
+  <div class="bar" id="alertbar"><i id="alertfill"></i></div>
+  <div class="bar"><i id="stambar" style="background:#4a9ac0"></i></div>
+  <div id="inv">水 0 · 食物 0 · 药 0 · 收音机 ✗ · 背包 0/4 · ¥30</div>
+  <div id="floorInfo" style="display:none"></div>
+  <div id="fpinfo" style="display:none">手电 开 · 电池 100%</div>
+</div>
+<canvas id="minimap" width="180" height="70"></canvas>
+<div id="prompt"></div>
+<div id="log"></div>
+<div id="crosshair"></div>
+<div id="hitmark"><span></span><span></span><span></span><span></span></div>
+<div id="flash"></div>
+<div id="toast"></div>
+<div id="camTip"></div>
+<div id="fptip"></div>
+<div id="roomFx"></div>
+<div id="cabFade"></div>
+<div id="prologueBar"></div>
+<button id="bagBtn">背包</button>
+<button id="phoneBtn">手机<span id="phoneBadge"></span></button>
+<div id="loading">正在加载校园……</div>
+
+<div id="dream" class="dream">
+  <div class="dream-card">
+    <div class="dream-title">梦</div>
+    <div class="dream-text" id="dreamText"></div>
+    <div class="dream-choices" id="dreamChoices"></div>
+  </div>
+</div>
+<div id="overlay">
+  <div class="ov-kicker">CAMPUS EMERGENCY TERMINAL · CASE 04</div>
+  <div class="ov-stamp">期末周</div>
+  <h1>四十八小时</h1>
+  <div class="ov-rule"></div>
+  <p>周五 08:00。期末周还没结束，城市先停了。<br>你手里只有一部捡来的手机，和十五天。</p>
+  <p class="hint">WASD 移动 · E 交互 · B 背包 · P 手机 · H 用药</p>
+  <div><button id="newgame">开始</button><button id="continue">继续</button></div>
+  <div class="ov-meta">FRI 08:00 / 15 DAYS / SCHOOL DISTRICT</div>
+</div>
+
+<div id="phone" class="phone">
+  <div class="phone-shell">
+    <div class="phone-top"><b>PHONE</b><span id="phoneTime">08:00</span></div>
+    <div id="phoneScreen"></div>
+    <div class="phone-bottom"><button id="phoneHome">主屏幕</button></div>
+  </div>
+</div>
+
+<div id="bag" class="bag">
+  <div class="bag-wrap">
+    <div class="bag-head"><span class="bag-kicker">INVENTORY / 416</span><b>背包</b><span id="bagCap">0 / 4 格</span><button id="bagClose">×</button></div>
+    <div class="bag-body">
+      <div class="bag-left">
+        <div class="bag-grid" id="bagGrid"></div>
+        <div class="bag-capbar"><i id="bagCapFill"></i></div>
+      </div>
+      <div class="bag-right">
+        <div class="bag-equip" id="bagEquip"></div>
+        <div class="bag-key" id="bagKey"></div>
+        <div class="bag-detail" id="bagDetail">点击一个物品查看详情。</div>
+      </div>
+    </div>
+    <div class="bag-note">B / Esc 关闭 · 点击物品查看详情</div>
+  </div>
+</div>
+
+<div id="unlock" class="unlock">
+  <div class="unlock-phone">
+    <div class="unlock-wall"></div>
+    <div class="unlock-top"><span>锁屏</span><button id="unlockClose">×</button></div>
+    <div class="unlock-title">王雨桐的手机</div>
+    <div class="unlock-clue" id="unlockClue">锁屏需要 4 位密码。还没头绪。</div>
+    <div class="unlock-dots" id="unlockDots"></div>
+    <div class="unlock-msg" id="unlockMsg"></div>
+    <div class="unlock-notif" id="unlockNotify" style="display:none">
+      <div class="unlock-notif-head">未知号码</div>
+      <div id="unlockNotifyText"></div>
+      <button class="notif-thumb" id="unlockNotifyImg"><img src="assets/port_pass.svg" alt="发来的图片"></button>
+    </div>
+    <div class="unlock-pad" id="unlockPad">
+      <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+      <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+      <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+      <button data-key="clear">清空</button><button data-key="0">0</button><button data-key="del">退格</button>
+      <button data-key="ok" style="grid-column:span 3">确认</button>
+    </div>
+  </div>
+</div>
+
+<div id="notify">
+  <div class="notify-head"><span>未知号码</span><button id="notifyClose">×</button></div>
+  <div class="notify-body" id="notifyBody">未知号码发来 1 条消息和 1 张图片。</div>
+  <button class="notify-img" id="notifyImg"><img src="assets/port_pass.svg" alt="发来的图片"><span>点击查看图片</span></button>
+</div>
+
+<div id="imgLock">
+  <div class="img-modal">
+    <h3>图片已加密</h3>
+    <p>登录之后查看。</p>
+    <button id="imgLockClose">关闭</button><button id="imgLockGo">去解锁</button>
+  </div>
+</div>
+<div id="imgView">
+  <div class="img-view-box">
+    <img src="assets/port_pass.svg" alt="港口通行证">
+    <button id="imgViewClose">关闭</button>
+  </div>
+</div>
+<div id="wechat">
+  <div class="wechat-card">
+    <img src="assets/portrait_wangyutong.svg" alt="王雨桐">
+    <h3>王雨桐</h3>
+    <p>微信号：wwwwyt070913<br>生日：2007-09-13<br>手机锁屏壁纸上的人。</p>
+    <button id="wechatClose">关闭</button>
+  </div>
+</div>
+
+<div id="port">
+  <div class="port-box">
+    <div class="port-title">DAY 15 · 南门接驳点</div>
+    <div class="port-text" id="portText"></div>
+    <div class="port-choices" id="portChoices"></div>
+  </div>
+</div>
+<div id="extort">
+  <div class="extort-box">
+    <div class="extort-title" id="extortTitle">你被绑走了</div>
+    <div class="extort-text" id="extortText"></div>
+    <div class="extort-choices" id="extortChoices"></div>
+  </div>
+</div>
+
+<div id="dialogue">
+  <div class="dlg-name" id="dlgName"></div>
+  <div class="dlg-text" id="dlgText"></div>
+  <div class="dlg-choices" id="dlgChoices"></div>
+</div>
+
+<div id="computer"><div class="computer-box"><div id="computerScreen"></div></div></div>
+
+<div id="station">
+  <div class="station-box">
+    <div class="station-head"><span id="stationTitle">南门 · 车站接驳</span><button id="stationClose">×</button></div>
+    <div class="station-body" id="stationBody"></div>
+    <div class="station-body" id="stationSub"></div>
+  </div>
+</div>
+
+<div id="classUI">
+  <div class="class-box">
+    <div class="class-title">期末公开课</div>
+    <div class="class-text" id="classText"></div>
+    <div class="class-choices" id="classChoices"></div>
+  </div>
+</div>
+
+<div id="cutscene">
+  <div class="cut-date" id="cutDate"></div>
+  <div class="cut-text" id="cutText"></div>
+  <div class="cut-sub" id="cutSub"></div>
+</div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="./main.js?v=169"></script>
+</body>
+</html>

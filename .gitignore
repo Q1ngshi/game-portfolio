@@ -1,0 +1,12 @@
+﻿# Python
+__pycache__/
+*.pyc
+# Godot
+.godot/
+*.translation
+# logs / local
+*.log
+night-logs/
+.DS_Store
+.env
+node_modules/

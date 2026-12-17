@@ -1,0 +1,445 @@
+[gd_scene load_steps=39 format=3]
+
+[ext_resource type="Script" path="res://Map.gd" id="1_map"]
+[ext_resource type="Texture2D" path="res://art/map/bg/parchmentAncient.png" id="tex_parch"]
+[ext_resource type="Texture2D" path="res://art/map/elements/banner.png" id="tex_banner"]
+[ext_resource type="Texture2D" path="res://art/map/elements/bush.png" id="tex_bush"]
+[ext_resource type="Texture2D" path="res://art/map/elements/campfire.png" id="tex_campfire"]
+[ext_resource type="Texture2D" path="res://art/map/elements/castle.png" id="tex_castle"]
+[ext_resource type="Texture2D" path="res://art/map/elements/castleTall.png" id="tex_castleTall"]
+[ext_resource type="Texture2D" path="res://art/map/elements/castleWide.png" id="tex_castleWide"]
+[ext_resource type="Texture2D" path="res://art/map/elements/chest.png" id="tex_chest"]
+[ext_resource type="Texture2D" path="res://art/map/elements/compass.png" id="tex_compass"]
+[ext_resource type="Texture2D" path="res://art/map/elements/dock.png" id="tex_dock"]
+[ext_resource type="Texture2D" path="res://art/map/elements/flag.png" id="tex_flag"]
+[ext_resource type="Texture2D" path="res://art/map/elements/gate.png" id="tex_gate"]
+[ext_resource type="Texture2D" path="res://art/map/elements/houseSmall.png" id="tex_houseSmall"]
+[ext_resource type="Texture2D" path="res://art/map/elements/houseTall.png" id="tex_houseTall"]
+[ext_resource type="Texture2D" path="res://art/map/elements/houses.png" id="tex_houses"]
+[ext_resource type="Texture2D" path="res://art/map/elements/lake.png" id="tex_lake"]
+[ext_resource type="Texture2D" path="res://art/map/elements/lakeRound.png" id="tex_lakeRound"]
+[ext_resource type="Texture2D" path="res://art/map/elements/lighthouse.png" id="tex_lighthouse"]
+[ext_resource type="Texture2D" path="res://art/map/elements/mill.png" id="tex_mill"]
+[ext_resource type="Texture2D" path="res://art/map/elements/palm.png" id="tex_palm"]
+[ext_resource type="Texture2D" path="res://art/map/elements/pathCorner.png" id="tex_pathCorner"]
+[ext_resource type="Texture2D" path="res://art/map/elements/pathCrossing.png" id="tex_pathCrossing"]
+[ext_resource type="Texture2D" path="res://art/map/elements/pathEnd.png" id="tex_pathEnd"]
+[ext_resource type="Texture2D" path="res://art/map/elements/pathStraight.png" id="tex_pathStraight"]
+[ext_resource type="Texture2D" path="res://art/map/elements/rocks.png" id="tex_rocks"]
+[ext_resource type="Texture2D" path="res://art/map/elements/rocksMountain.png" id="tex_rocksMountain"]
+[ext_resource type="Texture2D" path="res://art/map/elements/rocksTall.png" id="tex_rocksTall"]
+[ext_resource type="Texture2D" path="res://art/map/elements/runis.png" id="tex_runis"]
+[ext_resource type="Texture2D" path="res://art/map/elements/ship.png" id="tex_ship"]
+[ext_resource type="Texture2D" path="res://art/map/elements/tent.png" id="tex_tent"]
+[ext_resource type="Texture2D" path="res://art/map/elements/textureWater.png" id="tex_textureWater"]
+[ext_resource type="Texture2D" path="res://art/map/elements/treePine.png" id="tex_treePine"]
+[ext_resource type="Texture2D" path="res://art/map/elements/treePineTall.png" id="tex_treePineTall"]
+[ext_resource type="Texture2D" path="res://art/map/elements/treePines.png" id="tex_treePines"]
+[ext_resource type="Texture2D" path="res://art/map/elements/treeTall.png" id="tex_treeTall"]
+[ext_resource type="Texture2D" path="res://art/map/elements/waterWheel.png" id="tex_waterWheel"]
+[ext_resource type="Texture2D" path="res://art/map/elements/well.png" id="tex_well"]
+
+[node name="Map" type="Node2D"]
+position = Vector2(128, 8)
+script = ExtResource("1_map")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_left = -128.0
+offset_top = -8.0
+offset_right = 1152.0
+offset_bottom = 712.0
+color = Color(0.0392157, 0.0784314, 0.1058824, 1)
+
+[node name="Parchment" type="Sprite2D" parent="."]
+centered = false
+position = Vector2(0, -160)
+texture = ExtResource("tex_parch")
+
+[node name="c01_01_treePines" type="Sprite2D" parent="."]
+position = Vector2(96, 96)
+texture = ExtResource("tex_treePines")
+
+[node name="c02_01_treePines" type="Sprite2D" parent="."]
+position = Vector2(160, 96)
+texture = ExtResource("tex_treePines")
+
+[node name="c03_01_treePines" type="Sprite2D" parent="."]
+position = Vector2(224, 96)
+texture = ExtResource("tex_treePines")
+
+[node name="c05_01_rocks" type="Sprite2D" parent="."]
+position = Vector2(352, 96)
+texture = ExtResource("tex_rocks")
+
+[node name="c08_01_rocksMountain" type="Sprite2D" parent="."]
+position = Vector2(544, 96)
+texture = ExtResource("tex_rocksMountain")
+
+[node name="c09_01_castleWide" type="Sprite2D" parent="."]
+position = Vector2(640, 96)
+texture = ExtResource("tex_castleWide")
+
+[node name="c11_01_castleTall" type="Sprite2D" parent="."]
+position = Vector2(736, 96)
+texture = ExtResource("tex_castleTall")
+
+[node name="c12_01_flag" type="Sprite2D" parent="."]
+position = Vector2(800, 96)
+texture = ExtResource("tex_flag")
+
+[node name="c14_01_treePineTall" type="Sprite2D" parent="."]
+position = Vector2(928, 128)
+texture = ExtResource("tex_treePineTall")
+
+[node name="c15_01_treePineTall" type="Sprite2D" parent="."]
+position = Vector2(992, 128)
+texture = ExtResource("tex_treePineTall")
+
+[node name="c01_02_treePine" type="Sprite2D" parent="."]
+position = Vector2(96, 160)
+texture = ExtResource("tex_treePine")
+
+[node name="c02_02_treePine" type="Sprite2D" parent="."]
+position = Vector2(160, 160)
+texture = ExtResource("tex_treePine")
+
+[node name="c05_02_treeTall" type="Sprite2D" parent="."]
+position = Vector2(352, 192)
+texture = ExtResource("tex_treeTall")
+
+[node name="c07_02_treePine" type="Sprite2D" parent="."]
+position = Vector2(480, 160)
+texture = ExtResource("tex_treePine")
+
+[node name="c09_02_bush" type="Sprite2D" parent="."]
+position = Vector2(608, 160)
+texture = ExtResource("tex_bush")
+
+[node name="c10_02_gate" type="Sprite2D" parent="."]
+position = Vector2(672, 160)
+texture = ExtResource("tex_gate")
+
+[node name="c11_02_pathEnd" type="Sprite2D" parent="."]
+position = Vector2(736, 160)
+flip_v = true
+texture = ExtResource("tex_pathEnd")
+
+[node name="c12_02_banner" type="Sprite2D" parent="."]
+position = Vector2(800, 160)
+texture = ExtResource("tex_banner")
+
+[node name="c14_02_treePine" type="Sprite2D" parent="."]
+position = Vector2(928, 160)
+texture = ExtResource("tex_treePine")
+
+[node name="c15_02_treePineTall" type="Sprite2D" parent="."]
+position = Vector2(992, 192)
+texture = ExtResource("tex_treePineTall")
+
+[node name="c01_03_bush" type="Sprite2D" parent="."]
+position = Vector2(96, 224)
+texture = ExtResource("tex_bush")
+
+[node name="c08_03_pathCorner" type="Sprite2D" parent="."]
+position = Vector2(544, 224)
+flip_v = true
+texture = ExtResource("tex_pathCorner")
+
+[node name="n09_03_castleTall" type="Sprite2D" parent="."]
+position = Vector2(608, 224)
+texture = ExtResource("tex_castleTall")
+
+[node name="c10_03_pathCorner" type="Sprite2D" parent="."]
+position = Vector2(672, 224)
+flip_h = true
+texture = ExtResource("tex_pathCorner")
+
+[node name="c11_03_pathCorner" type="Sprite2D" parent="."]
+position = Vector2(736, 224)
+texture = ExtResource("tex_pathCorner")
+
+[node name="c12_03_pathCorner" type="Sprite2D" parent="."]
+position = Vector2(800, 224)
+flip_h = true
+flip_v = true
+texture = ExtResource("tex_pathCorner")
+
+[node name="c15_03_treePine" type="Sprite2D" parent="."]
+position = Vector2(992, 224)
+texture = ExtResource("tex_treePine")
+
+[node name="c06_04_treePine" type="Sprite2D" parent="."]
+position = Vector2(416, 288)
+texture = ExtResource("tex_treePine")
+
+[node name="n08_04_houseTall" type="Sprite2D" parent="."]
+position = Vector2(544, 288)
+texture = ExtResource("tex_houseTall")
+
+[node name="c09_04_bush" type="Sprite2D" parent="."]
+position = Vector2(608, 288)
+texture = ExtResource("tex_bush")
+
+[node name="c11_04_treePine" type="Sprite2D" parent="."]
+position = Vector2(736, 288)
+texture = ExtResource("tex_treePine")
+
+[node name="n12_04_houses" type="Sprite2D" parent="."]
+position = Vector2(800, 288)
+texture = ExtResource("tex_houses")
+
+[node name="c13_04_treePine" type="Sprite2D" parent="."]
+position = Vector2(864, 288)
+texture = ExtResource("tex_treePine")
+
+[node name="c14_04_rocksTall" type="Sprite2D" parent="."]
+position = Vector2(928, 288)
+texture = ExtResource("tex_rocksTall")
+
+[node name="c15_04_treePine" type="Sprite2D" parent="."]
+position = Vector2(992, 288)
+texture = ExtResource("tex_treePine")
+
+[node name="c01_05_treePines" type="Sprite2D" parent="."]
+position = Vector2(96, 352)
+texture = ExtResource("tex_treePines")
+
+[node name="c02_05_bush" type="Sprite2D" parent="."]
+position = Vector2(160, 352)
+texture = ExtResource("tex_bush")
+
+[node name="c03_05_treePine" type="Sprite2D" parent="."]
+position = Vector2(224, 352)
+texture = ExtResource("tex_treePine")
+
+[node name="c06_05_treePines" type="Sprite2D" parent="."]
+position = Vector2(416, 352)
+texture = ExtResource("tex_treePines")
+
+[node name="c08_05_pathStraight" type="Sprite2D" parent="."]
+position = Vector2(544, 352)
+texture = ExtResource("tex_pathStraight")
+
+[node name="c09_05_treePine" type="Sprite2D" parent="."]
+position = Vector2(608, 352)
+texture = ExtResource("tex_treePine")
+
+[node name="c11_05_bush" type="Sprite2D" parent="."]
+position = Vector2(736, 352)
+texture = ExtResource("tex_bush")
+
+[node name="c12_05_pathStraight" type="Sprite2D" parent="."]
+position = Vector2(800, 352)
+texture = ExtResource("tex_pathStraight")
+
+[node name="c13_05_palm" type="Sprite2D" parent="."]
+position = Vector2(864, 352)
+texture = ExtResource("tex_palm")
+
+[node name="c15_05_treePine" type="Sprite2D" parent="."]
+position = Vector2(992, 352)
+texture = ExtResource("tex_treePine")
+
+[node name="c01_06_runis" type="Sprite2D" parent="."]
+position = Vector2(96, 416)
+texture = ExtResource("tex_runis")
+
+[node name="c02_06_pathEnd" type="Sprite2D" parent="."]
+position = Vector2(160, 416)
+rotation_degrees = 90.0
+texture = ExtResource("tex_pathEnd")
+
+[node name="c03_06_pathStraight" type="Sprite2D" parent="."]
+position = Vector2(224, 416)
+rotation_degrees = 90.0
+texture = ExtResource("tex_pathStraight")
+
+[node name="c04_06_pathStraight" type="Sprite2D" parent="."]
+position = Vector2(288, 416)
+rotation_degrees = 90.0
+texture = ExtResource("tex_pathStraight")
+
+[node name="c05_06_pathStraight" type="Sprite2D" parent="."]
+position = Vector2(352, 416)
+rotation_degrees = 90.0
+texture = ExtResource("tex_pathStraight")
+
+[node name="c06_06_pathStraight" type="Sprite2D" parent="."]
+position = Vector2(416, 416)
+rotation_degrees = 90.0
+texture = ExtResource("tex_pathStraight")
+
+[node name="c07_06_pathStraight" type="Sprite2D" parent="."]
+position = Vector2(480, 416)
+rotation_degrees = 90.0
+texture = ExtResource("tex_pathStraight")
+
+[node name="c08_06_pathCrossing" type="Sprite2D" parent="."]
+position = Vector2(544, 416)
+texture = ExtResource("tex_pathCrossing")
+
+[node name="n09_06_castle" type="Sprite2D" parent="."]
+position = Vector2(608, 416)
+texture = ExtResource("tex_castle")
+
+[node name="c10_06_pathStraight" type="Sprite2D" parent="."]
+position = Vector2(672, 416)
+rotation_degrees = 90.0
+texture = ExtResource("tex_pathStraight")
+
+[node name="n11_06_castleTall" type="Sprite2D" parent="."]
+position = Vector2(736, 416)
+texture = ExtResource("tex_castleTall")
+
+[node name="c12_06_pathCorner" type="Sprite2D" parent="."]
+position = Vector2(800, 416)
+flip_h = true
+texture = ExtResource("tex_pathCorner")
+
+[node name="c02_07_treePine" type="Sprite2D" parent="."]
+position = Vector2(160, 480)
+texture = ExtResource("tex_treePine")
+
+[node name="c03_07_waterWheel" type="Sprite2D" parent="."]
+position = Vector2(224, 480)
+texture = ExtResource("tex_waterWheel")
+
+[node name="c04_07_lake" type="Sprite2D" parent="."]
+position = Vector2(320, 480)
+texture = ExtResource("tex_lake")
+
+[node name="c06_07_mill" type="Sprite2D" parent="."]
+position = Vector2(416, 480)
+texture = ExtResource("tex_mill")
+
+[node name="c07_07_well" type="Sprite2D" parent="."]
+position = Vector2(480, 480)
+texture = ExtResource("tex_well")
+
+[node name="n08_07_houseSmall" type="Sprite2D" parent="."]
+position = Vector2(544, 480)
+texture = ExtResource("tex_houseSmall")
+
+[node name="c10_07_treePine" type="Sprite2D" parent="."]
+position = Vector2(672, 480)
+texture = ExtResource("tex_treePine")
+
+[node name="c13_07_palm" type="Sprite2D" parent="."]
+position = Vector2(864, 480)
+texture = ExtResource("tex_palm")
+
+[node name="c14_07_palm" type="Sprite2D" parent="."]
+position = Vector2(928, 480)
+texture = ExtResource("tex_palm")
+
+[node name="c15_07_lighthouse" type="Sprite2D" parent="."]
+position = Vector2(992, 480)
+texture = ExtResource("tex_lighthouse")
+
+[node name="c02_08_bush" type="Sprite2D" parent="."]
+position = Vector2(160, 544)
+texture = ExtResource("tex_bush")
+
+[node name="c03_08_treePine" type="Sprite2D" parent="."]
+position = Vector2(224, 544)
+texture = ExtResource("tex_treePine")
+
+[node name="c04_08_lakeRound" type="Sprite2D" parent="."]
+position = Vector2(320, 544)
+texture = ExtResource("tex_lakeRound")
+
+[node name="c06_08_bush" type="Sprite2D" parent="."]
+position = Vector2(416, 544)
+texture = ExtResource("tex_bush")
+
+[node name="c07_08_treePine" type="Sprite2D" parent="."]
+position = Vector2(480, 544)
+texture = ExtResource("tex_treePine")
+
+[node name="c08_08_pathStraight" type="Sprite2D" parent="."]
+position = Vector2(544, 544)
+texture = ExtResource("tex_pathStraight")
+
+[node name="c09_08_treePine" type="Sprite2D" parent="."]
+position = Vector2(608, 544)
+texture = ExtResource("tex_treePine")
+
+[node name="c11_08_bush" type="Sprite2D" parent="."]
+position = Vector2(736, 544)
+texture = ExtResource("tex_bush")
+
+[node name="c15_08_textureWater" type="Sprite2D" parent="."]
+position = Vector2(992, 544)
+texture = ExtResource("tex_textureWater")
+
+[node name="c06_09_bush" type="Sprite2D" parent="."]
+position = Vector2(416, 608)
+texture = ExtResource("tex_bush")
+
+[node name="c07_09_flag" type="Sprite2D" parent="."]
+position = Vector2(480, 608)
+texture = ExtResource("tex_flag")
+
+[node name="n08_09_castle" type="Sprite2D" parent="."]
+position = Vector2(544, 608)
+texture = ExtResource("tex_castle")
+
+[node name="c09_09_treePine" type="Sprite2D" parent="."]
+position = Vector2(608, 608)
+texture = ExtResource("tex_treePine")
+
+[node name="c10_09_bush" type="Sprite2D" parent="."]
+position = Vector2(672, 608)
+texture = ExtResource("tex_bush")
+
+[node name="c11_09_treePine" type="Sprite2D" parent="."]
+position = Vector2(736, 608)
+texture = ExtResource("tex_treePine")
+
+[node name="c13_09_dock" type="Sprite2D" parent="."]
+position = Vector2(864, 608)
+texture = ExtResource("tex_dock")
+
+[node name="c14_09_textureWater" type="Sprite2D" parent="."]
+position = Vector2(928, 608)
+texture = ExtResource("tex_textureWater")
+
+[node name="c15_09_textureWater" type="Sprite2D" parent="."]
+position = Vector2(992, 608)
+texture = ExtResource("tex_textureWater")
+
+[node name="c07_10_compass" type="Sprite2D" parent="."]
+position = Vector2(480, 672)
+texture = ExtResource("tex_compass")
+
+[node name="c08_10_pathEnd" type="Sprite2D" parent="."]
+position = Vector2(544, 672)
+texture = ExtResource("tex_pathEnd")
+
+[node name="c09_10_tent" type="Sprite2D" parent="."]
+position = Vector2(608, 672)
+texture = ExtResource("tex_tent")
+
+[node name="c10_10_campfire" type="Sprite2D" parent="."]
+position = Vector2(672, 672)
+texture = ExtResource("tex_campfire")
+
+[node name="c11_10_chest" type="Sprite2D" parent="."]
+position = Vector2(736, 672)
+texture = ExtResource("tex_chest")
+
+[node name="c12_10_palm" type="Sprite2D" parent="."]
+position = Vector2(800, 672)
+texture = ExtResource("tex_palm")
+
+[node name="c13_10_textureWater" type="Sprite2D" parent="."]
+position = Vector2(864, 672)
+texture = ExtResource("tex_textureWater")
+
+[node name="c14_10_ship" type="Sprite2D" parent="."]
+position = Vector2(928, 672)
+texture = ExtResource("tex_ship")
+
+[node name="c15_10_textureWater" type="Sprite2D" parent="."]
+position = Vector2(992, 672)
+texture = ExtResource("tex_textureWater")

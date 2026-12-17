@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#354a5e"/>
+      <stop offset="1" stop-color="#121820"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6f8797"/>
+      <stop offset="1" stop-color="#33424f"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="url(#bg)"/>
+  <!-- school windows behind -->
+  <g opacity="0.26" fill="#e8d9a8">
+    <rect x="24" y="70" width="42" height="66"/><rect x="80" y="70" width="42" height="66"/>
+    <rect x="238" y="70" width="42" height="66"/><rect x="294" y="70" width="42" height="66"/>
+    <rect x="24" y="160" width="42" height="66"/><rect x="80" y="160" width="42" height="66"/>
+    <rect x="238" y="160" width="42" height="66"/><rect x="294" y="160" width="42" height="66"/>
+  </g>
+  <g stroke="#8798a4" stroke-width="3" opacity="0.28">
+    <line x1="0" y1="258" x2="360" y2="258"/><line x1="180" y1="0" x2="180" y2="258"/>
+  </g>
+  <!-- shoulders / jacket -->
+  <path d="M42 480 C46 392 104 352 180 350 C256 352 314 392 318 480 Z" fill="url(#jacket)"/>
+  <path d="M132 360 L180 420 L228 360 L246 480 L114 480 Z" fill="#d9d5c8"/>
+  <path d="M166 402 L180 438 L194 402 L180 378 Z" fill="#88a9be"/>
+  <!-- scarf -->
+  <path d="M126 368 C146 392 162 400 180 400 C198 400 214 392 234 368 L246 392 C222 418 200 426 180 426 C160 426 138 418 114 392 Z" fill="#a5463e"/>
+  <!-- neck -->
+  <rect x="160" y="300" width="40" height="62" rx="16" fill="#d3b49a"/>
+  <!-- hair back -->
+  <path d="M104 232 C100 126 138 82 184 82 C234 82 266 132 260 244 L272 344 C236 362 214 340 208 310 L152 310 C146 340 124 362 88 344 Z" fill="#20242a"/>
+  <!-- face -->
+  <path d="M128 194 C128 142 154 118 184 118 C216 118 242 144 242 194 L236 248 C226 286 206 306 184 306 C162 306 142 286 132 248 Z" fill="#e3c4a8"/>
+  <!-- ears -->
+  <ellipse cx="126" cy="218" rx="10" ry="18" fill="#d3b49a"/>
+  <ellipse cx="244" cy="218" rx="10" ry="18" fill="#d3b49a"/>
+  <!-- fringe -->
+  <path d="M118 190 C118 130 146 100 188 98 C228 96 254 132 252 190 C232 164 216 154 190 152 C162 152 140 166 118 190 Z" fill="#20242a"/>
+  <path d="M148 150 C158 196 160 220 156 244" stroke="#20242a" stroke-width="15" fill="none" stroke-linecap="round"/>
+  <path d="M208 148 C214 182 216 208 214 236" stroke="#20242a" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <!-- eyes -->
+  <g fill="#1a1c20">
+    <ellipse cx="158" cy="216" rx="12" ry="9"/>
+    <ellipse cx="212" cy="216" rx="12" ry="9"/>
+  </g>
+  <g fill="#f4ede2">
+    <circle cx="161" cy="213" r="3"/><circle cx="215" cy="213" r="3"/>
+  </g>
+  <path d="M146 202 q12 -7 24 0" stroke="#40312a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M198 202 q12 -7 24 0" stroke="#40312a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- nose/mouth -->
+  <path d="M184 226 l-4 26 l8 0" stroke="#b88e76" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M170 272 q14 10 28 0 q-14 4 -28 0" fill="#a55e58"/>
+  <!-- jacket zip / folds -->
+  <path d="M180 434 L180 480" stroke="#2a3742" stroke-width="5"/>
+  <path d="M70 430 L96 480 M290 430 L264 480" stroke="#26333e" stroke-width="7"/>
+  <!-- collar -->
+  <path d="M116 376 L180 426 L244 376 L236 402 L180 446 L124 402 Z" fill="#51677a"/>
+  <!-- vignette -->
+  <rect width="360" height="480" fill="none" stroke="#0c1117" stroke-width="22" opacity="0.35"/>
+</svg>
